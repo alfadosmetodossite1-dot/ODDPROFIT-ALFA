@@ -1754,7 +1754,7 @@
         
       </div>
       </div>
-    
+    </footer>
   </div>
 
   <!-- ===== DASHBOARD ===== -->
@@ -1941,7 +1941,7 @@
           <div class="calc-wrapper" id="calcWrapperDash">
             <div class="calc-header"><div class="calc-title">Boletim Dutching</div></div>
             <div class="calc-section-title" style="text-align:center;margin:14px 0 8px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gray-400);">Investimento total</div>
-            <div class="calc-money-box"><span class="calc-currency" style="color:var(--gold-dim);font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;margin-right:4px;">R$</span><input id="calcTotalDash" value="100,00" /><button class="calc-copy" id="calcCopyDash" title="Copiar" style="border:0;background:transparent;color:var(--gray-400);font-size:17px;padding:4px 6px;cursor:pointer;">📋</button></div>
+            <div class="calc-money-box"><span class="calc-currency" style="color:var(--gold-dim);font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;margin-right:4px;">R$</span><input id="calcTotalDash" value="100,00" /><button class="calc-copy" id="calcCopyDash" title="Copiar" style="border:0;background:transparent;color:var(--gray-400);font-size:17px;padding:4px 6px;cursor:pointer;"></button></div>
             <div class="calc-quick">
               <button data-add="-10" data-dash="true">– R$ 10</button>
               <button data-add="10" data-dash="true">+ R$ 10</button>
@@ -1978,7 +1978,7 @@
 
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-  <!-- ===== JAVASCRIPT (mantido integralmente) ===== -->
+  <!-- ===== JAVASCRIPT ===== -->
   <script>
     (function() {
       "use strict";
@@ -2084,7 +2084,11 @@
       }
 
       function loadUserData(uid) {
-        if (uid.startsWith('guest_')) { loadMockData(); HistoryStore.render(); return; }
+        if (uid.startsWith('guest_')) {
+          resetUI();
+          HistoryStore.render();
+          return;
+        }
         subscriptions.forEach(u => u());
         subscriptions = [];
 
@@ -2174,6 +2178,7 @@
           ultimas.appendChild(tr);
         });
       }
+
       function updateBankrollUI(saldos) {
         const tbody = document.getElementById('saldosBody');
         tbody.innerHTML = '';
@@ -2183,6 +2188,7 @@
           tbody.appendChild(tr);
         });
       }
+
       function updateFreebetsUI(freebets) {
         const container = document.getElementById('freebetsContainer');
         container.innerHTML = '';
@@ -2194,6 +2200,7 @@
           container.appendChild(div);
         });
       }
+
       function updateProfitsUI(profits) {
         if (profits.length) {
           const total = profits.reduce((s, p) => s + (p.valor || 0), 0);
@@ -2204,35 +2211,28 @@
           document.getElementById('statMaiorLucro').textContent = 'R$ 0,00';
         }
       }
-      function formatMoney(value) { return 'R$ ' + Number(value).toFixed(2).replace('.', ','); }
 
-      function loadMockData() {
-        const mockUser = { saldo: 1250.75, roi: 8.4, apostas: 42, lucro: 320.50, seguidores: 12, created_at: new Date().toISOString() };
-        updateUserUI(mockUser);
-        const mockBets = [
-          { data: new Date(Date.now() - 86400000 * 2).toISOString(), evento: 'Flamengo x Palmeiras', casa: 'Bet365', investimento: 100, retorno: 185, status: 'win' },
-          { data: new Date(Date.now() - 86400000 * 5).toISOString(), evento: 'Corinthians x São Paulo', casa: 'Sportingbet', investimento: 80, retorno: 0, status: 'loss' },
-          { data: new Date(Date.now() - 86400000).toISOString(), evento: 'Grêmio x Inter', casa: 'Betfair', investimento: 120, retorno: 210, status: 'win' },
-          { data: new Date().toISOString(), evento: 'Chelsea x Arsenal', casa: 'Bet365', investimento: 60, retorno: 0, status: 'pending' }
-        ];
-        updateBetsUI(mockBets);
-        updateBankrollUI([
-          { casa: 'Bet365', saldo: 500, ultima_mov: new Date().toISOString() },
-          { casa: 'Sportingbet', saldo: 300, ultima_mov: new Date(Date.now() - 86400000).toISOString() },
-          { casa: 'Betfair', saldo: 450, ultima_mov: new Date(Date.now() - 86400000 * 2).toISOString() }
-        ]);
-        updateFreebetsUI([{ casa: 'Bet365', valor: 50, dias_expira: 5 }, { casa: 'Sportingbet', valor: 30, dias_expira: 12 }]);
-        updateProfitsUI([{ valor: 85 }, { valor: 120 }, { valor: 45 }, { valor: 70 }]);
-        document.getElementById('dashLucroHoje').textContent = formatMoney(85);
-        document.getElementById('dashApostasHoje').textContent = '2';
-        document.getElementById('statAcerto').textContent = '66.7%';
+      function resetUI() {
+        updateUserUI({ saldo: 0, roi: 0, apostas: 0, lucro: 0, seguidores: 0, created_at: null });
+        document.getElementById('listaApostasBody').innerHTML = '<tr><td colspan="6">Nenhuma aposta registrada.</td></tr>';
+        document.getElementById('ultimasOperacoes').innerHTML = '<tr><td colspan="5">Nenhuma operação.</td></tr>';
+        document.getElementById('saldosBody').innerHTML = '<tr><td colspan="3">Nenhum saldo.</td></tr>';
+        document.getElementById('freebetsContainer').innerHTML = '<p style="color:var(--gray-400);">Nenhuma freebet disponível.</p>';
+        document.getElementById('statLucroMedio').textContent = 'R$ 0,00';
+        document.getElementById('statMaiorLucro').textContent = 'R$ 0,00';
+        document.getElementById('statAcerto').textContent = '0%';
+        document.getElementById('dashLucroHoje').textContent = 'R$ 0,00';
+        document.getElementById('dashApostasHoje').textContent = '0';
+        document.getElementById('dashAcerto').textContent = '0%';
       }
+
+      function formatMoney(value) { return 'R$ ' + Number(value).toFixed(2).replace('.', ','); }
 
       function entrarComoConvidado() {
         const guestUser = { id: 'guest_' + Date.now(), email: 'convidado@exemplo.com', name: 'Convidado', avatar: 'C' };
         currentUser = guestUser;
         showDashboard(guestUser);
-        loadMockData();
+        resetUI();
         HistoryStore.render();
       }
 
@@ -2611,7 +2611,7 @@
       });
 
       window.navigateTo = navigateTo;
-      console.log('🔥 TIME ALFA PRO — design profissional com fundo branco e toques dourados!');
+      console.log('🔥 TIME ALFA PRO — pronto para dados reais, sem mocks!');
     })();
   </script>
 </body>
