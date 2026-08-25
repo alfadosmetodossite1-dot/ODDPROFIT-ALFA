@@ -2010,11 +2010,21 @@
       let subscriptions = [];
       let historyFilterMode = 'all';
 
+      // ===== FUNÇÃO MODIFICADA: redirecionamento fixo =====
       async function loginWithGoogle() {
-        const { error } = await _supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
-        if (error) { alert('Erro no login: ' + error.message); console.error(error); }
+        const { error } = await _supabase.auth.signInWithOAuth({
+          provider: 'google',
+          options: {
+            redirectTo: 'https://alfadosmetodossite1-dot.github.io/ODDPROFIT-ALFA/'
+          }
+        });
+        if (error) {
+          alert('Erro no login: ' + error.message);
+          console.error(error);
+        }
         loginModal.classList.remove('active');
       }
+
       async function logout() {
         await _supabase.auth.signOut();
         if (currentUser && currentUser.id.startsWith('guest_')) { showLanding(); currentUser = null; }
