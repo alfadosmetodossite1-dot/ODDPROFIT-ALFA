@@ -135,33 +135,25 @@
       text-decoration: none;
       flex-shrink: 0;
     }
-    .logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo-img {
-  width: 52px;
-  height: 52px;
-  object-fit: contain;
-  display: block;
-}
-
-.logo-word {
-  font-weight: 800;
-  font-size: 20px;
-  line-height: 1;
-}
-
-.logo-word span {
-  display: block;
-  margin-top: 5px;
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 1.5px;
-  opacity: 0.7;
-}
+    .logo-img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-word {
+      font-weight: 800;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .logo-word span {
+      display: block;
+      margin-top: 5px;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      opacity: 0.7;
+    }
     .logo-mark {
       width: 40px;
       height: 40px;
@@ -1479,17 +1471,60 @@
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
+
+    /* ===== MISSÕES ===== */
+    .missoes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .missao-card {
+      background: #ffffff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .missao-card .missao-casa {
+      font-weight: 700;
+      color: var(--gold);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+    }
+    .missao-card .missao-odds {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0;
+      flex-wrap: wrap;
+    }
+    .missao-card .missao-odds span {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .missao-card .missao-invest {
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+    .missao-card .missao-data {
+      font-size: 11px;
+      color: var(--gray-400);
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
   <!-- ===== HEADER ===== -->
   <header class="site-header" id="siteHeader">
     <div class="logo">
-    <img src="alfa.png" alt="Time Alfa" class="logo-img">
+      <img src="alfa.png" alt="Time Alfa" class="logo-img">
     </div>
     <div class="header-right">
       <nav class="nav-pill" id="navPill">
-        
         <a href="#" class="cta" id="btnEntrarHeader">Entrar</a>
       </nav>
       <div class="header-user" id="headerUser">
@@ -1528,13 +1563,9 @@
   <!-- ===== LANDING ===== -->
   <div class="landing" id="landingPage">
     <section class="hero" id="inicio">
-      
-     
       <div class="hero-actions">
         <a href="#" class="btn-large" id="btnComecarAgora">Comece agora →</a>
-        
       </div>
-
       <div class="float-row">
         <div class="float-card tilt-3d fade-in-up delay-1">
           <div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
@@ -1748,11 +1779,8 @@
       <div class="footer-inner">
         <div class="footer-brand">
           <div class="footer-newsletter">
-           
           </div>
         </div>
-        
-      </div>
       </div>
     </footer>
   </div>
@@ -1767,6 +1795,7 @@
         <div class="sidebar-group">
           <div class="group-title">Apostas</div>
           <button class="sidebar-item" data-page="nova-aposta"><span class="icon">➕</span> Nova Aposta</button>
+          <button class="sidebar-item" data-page="missoes"><span class="icon">🎯</span> Missões <span class="badge" id="badgeMissoes">0</span></button>
           <button class="sidebar-item" data-page="lancar-lucro"><span class="icon">💰</span> Lançar Lucro</button>
           <button class="sidebar-item" data-page="lista-apostas"><span class="icon">📋</span> Lista de Apostas <span class="badge" id="badgeApostas">0</span></button>
         </div>
@@ -1791,6 +1820,7 @@
       </aside>
 
       <main class="main-content-area" id="mainContent">
+        <!-- Página Inicial -->
         <section class="page-section active" id="page-pagina-inicial">
           <h2>Página Inicial</h2>
           <p class="subtitle">Visão geral da sua operação</p>
@@ -1804,8 +1834,14 @@
             <h3>Últimas operações</h3>
             <table><thead><tr><th>Data</th><th>Evento</th><th>Invest.</th><th>Retorno</th><th>Status</th></tr></thead><tbody id="ultimasOperacoes"></tbody></table>
           </div>
+          <!-- Últimas Missões -->
+          <div class="table-wrap" style="margin-top:24px;">
+            <h3>Últimas Missões</h3>
+            <table><thead><tr><th>Casa</th><th>Odds</th><th>Investimento</th><th>Data</th></tr></thead><tbody id="ultimasMissoes"></tbody></table>
+          </div>
         </section>
 
+        <!-- Dashboard -->
         <section class="page-section" id="page-dashboard">
           <h2>Dashboard</h2>
           <p class="subtitle">Indicadores e evolução</p>
@@ -1818,6 +1854,7 @@
           <div style="background:var(--gray-100);border:1px solid var(--gray-200);border-radius:var(--radius);padding:30px;text-align:center;color:var(--gray-400);font-family:'IBM Plex Mono',monospace;font-size:13px;">Gráfico de evolução — em breve</div>
         </section>
 
+        <!-- Perfil -->
         <section class="page-section" id="page-perfil-publico">
           <h2>Perfil Público</h2>
           <p class="subtitle">Suas informações visíveis</p>
@@ -1834,12 +1871,13 @@
           </div>
         </section>
 
+        <!-- Nova Aposta -->
         <section class="page-section" id="page-nova-aposta">
           <h2>Nova Aposta</h2>
           <p class="subtitle">Registre manualmente</p>
           <form id="formNovaAposta" style="max-width:480px;">
             <div class="form-group"><label>Evento</label><input type="text" id="apostaEvento" placeholder="Flamengo x Palmeiras" required /></div>
-            <div class="form-group"><label>Casa</label><select id="apostaCasa"><option>Bet365</option><option>Sportingbet</option><option>Betfair</option></select></div>
+            <div class="form-group"><label>Casa</label><select id="apostaCasa"><option>Bet365</option><option>Sportingbet</option><option>Betano</option></select></div>
             <div class="form-group"><label>Valor (R$)</label><input type="number" step="0.01" id="apostaInvest" placeholder="100.00" required /></div>
             <div class="form-group"><label>Odd</label><input type="number" step="0.01" id="apostaOdd" placeholder="2.10" required /></div>
             <div class="form-group"><label>Status</label><select id="apostaStatus"><option value="pending">Pendente</option><option value="win">Ganho</option><option value="loss">Perda</option></select></div>
@@ -1847,6 +1885,49 @@
           </form>
         </section>
 
+        <!-- Missões -->
+        <section class="page-section" id="page-missoes">
+          <h2>Missões</h2>
+          <p class="subtitle">Cadastre uma missão com odds múltiplas</p>
+          <form id="formMissao" style="max-width:480px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);">
+            <div class="form-group">
+              <label>Casa</label>
+              <select id="missaoCasa" required>
+                <option value="Bet365">Bet365</option>
+                <option value="Sportingbet">Sportingbet</option>
+                <option value="Betano">Betano</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Odd 1</label>
+              <input type="number" step="0.01" id="missaoOdd1" placeholder="1.50" required />
+            </div>
+            <div class="form-group">
+              <label>Odd 2</label>
+              <input type="number" step="0.01" id="missaoOdd2" placeholder="2.00" required />
+            </div>
+            <div class="form-group">
+              <label>Odd 3</label>
+              <input type="number" step="0.01" id="missaoOdd3" placeholder="3.00" required />
+            </div>
+            <div class="form-group">
+              <label>Odd 4</label>
+              <input type="number" step="0.01" id="missaoOdd4" placeholder="4.00" required />
+            </div>
+            <div class="form-group">
+              <label>Investimento total (R$)</label>
+              <input type="number" step="0.01" id="missaoInvest" placeholder="100.00" required />
+            </div>
+            <button type="submit" class="btn-primary">Salvar Missão</button>
+          </form>
+
+          <div style="margin-top:30px;">
+            <h3 style="font-family:'Fraunces',serif;font-size:20px;margin-bottom:12px;">Minhas Missões</h3>
+            <div id="listaMissoes" class="missoes-grid"></div>
+          </div>
+        </section>
+
+        <!-- Lançar Lucro -->
         <section class="page-section" id="page-lancar-lucro">
           <h2>Lançar Lucro</h2>
           <p class="subtitle">Registre um lucro</p>
@@ -1858,18 +1939,21 @@
           </form>
         </section>
 
+        <!-- Lista de Apostas -->
         <section class="page-section" id="page-lista-apostas">
           <h2>Lista de Apostas</h2>
           <p class="subtitle">Todas as suas apostas</p>
           <div class="table-wrap"><table><thead><tr><th>Data</th><th>Evento</th><th>Casa</th><th>Invest.</th><th>Retorno</th><th>Status</th></tr></thead><tbody id="listaApostasBody"></tbody></table></div>
         </section>
 
+        <!-- Saldos por Casa -->
         <section class="page-section" id="page-saldos-casa">
           <h2>Saldos por Casa</h2>
           <p class="subtitle">Distribuição do bankroll</p>
           <div class="table-wrap"><table><thead><tr><th>Casa</th><th>Saldo</th><th>Última mov.</th></tr></thead><tbody id="saldosBody"></tbody></table></div>
         </section>
 
+        <!-- Histórico -->
         <section class="page-section" id="page-historico">
           <h2>Histórico</h2>
           <p class="subtitle"><span class="dot-live"></span> Atualiza automaticamente</p>
@@ -1884,12 +1968,14 @@
           <div class="history-list" id="historyList"></div>
         </section>
 
+        <!-- Freebets -->
         <section class="page-section" id="page-freebets">
           <h2>Freebets</h2>
           <p class="subtitle">Suas freebets disponíveis</p>
           <div id="freebetsContainer" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));"></div>
         </section>
 
+        <!-- Estatísticas -->
         <section class="page-section" id="page-estatisticas">
           <h2>Estatísticas</h2>
           <p class="subtitle">Desempenho geral</p>
@@ -1902,6 +1988,7 @@
           <div style="background:var(--gray-100);border:1px solid var(--gray-200);border-radius:var(--radius);padding:30px;text-align:center;color:var(--gray-400);font-family:'IBM Plex Mono',monospace;font-size:13px;">Gráficos detalhados — em breve</div>
         </section>
 
+        <!-- Backup -->
         <section class="page-section" id="page-backup">
           <h2>Backup / Exportar</h2>
           <p class="subtitle">Exporte seus dados</p>
@@ -1909,12 +1996,14 @@
           <button class="btn-ghost" id="btnExportCsv" style="margin-left:12px;">Exportar CSV</button>
         </section>
 
+        <!-- Casas -->
         <section class="page-section" id="page-casas-aposta">
           <h2>Casas de Aposta</h2>
           <p class="subtitle">Gerencie suas casas</p>
           <div id="casasContainer" style="display:grid;gap:10px;max-width:360px;"></div>
         </section>
 
+        <!-- Contato -->
         <section class="page-section" id="page-contato">
           <h2>Contato</h2>
           <p class="subtitle">Suporte</p>
@@ -1925,6 +2014,7 @@
           </form>
         </section>
 
+        <!-- Ajuda -->
         <section class="page-section" id="page-ajuda">
           <h2>Ajuda</h2>
           <p class="subtitle">Perguntas frequentes</p>
@@ -1935,13 +2025,14 @@
           </div>
         </section>
 
+        <!-- Calculadora -->
         <section class="page-section" id="page-calculadora">
           <h2>Calculadora Dutching</h2>
           <p class="subtitle">Distribua suas apostas</p>
           <div class="calc-wrapper" id="calcWrapperDash">
             <div class="calc-header"><div class="calc-title">Boletim Dutching</div></div>
             <div class="calc-section-title" style="text-align:center;margin:14px 0 8px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gray-400);">Investimento total</div>
-            <div class="calc-money-box"><span class="calc-currency" style="color:var(--gold-dim);font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;margin-right:4px;">R$</span><input id="calcTotalDash" value="100,00" /><button class="calc-copy" id="calcCopyDash" title="Copiar" style="border:0;background:transparent;color:var(--gray-400);font-size:17px;padding:4px 6px;cursor:pointer;"></button></div>
+            <div class="calc-money-box"><span class="calc-currency" style="color:var(--gold-dim);font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;margin-right:4px;">R$</span><input id="calcTotalDash" value="100,00" /><button class="calc-copy" id="calcCopyDash" title="Copiar" style="border:0;background:transparent;color:var(--gray-400);font-size:17px;padding:4px 6px;cursor:pointer;">📋</button></div>
             <div class="calc-quick">
               <button data-add="-10" data-dash="true">– R$ 10</button>
               <button data-add="10" data-dash="true">+ R$ 10</button>
@@ -2009,19 +2100,15 @@
       let currentUser = null;
       let subscriptions = [];
       let historyFilterMode = 'all';
+      let missoesCache = [];
 
-      // ===== FUNÇÃO MODIFICADA: redirecionamento fixo =====
+      // ===== FUNÇÕES DE LOGIN =====
       async function loginWithGoogle() {
         const { error } = await _supabase.auth.signInWithOAuth({
           provider: 'google',
-          options: {
-            redirectTo: 'https://alfadosmetodossite1-dot.github.io/ODDPROFIT-ALFA/'
-          }
+          options: { redirectTo: 'https://alfadosmetodossite1-dot.github.io/ODDPROFIT-ALFA/' }
         });
-        if (error) {
-          alert('Erro no login: ' + error.message);
-          console.error(error);
-        }
+        if (error) { alert('Erro no login: ' + error.message); console.error(error); }
         loginModal.classList.remove('active');
       }
 
@@ -2037,6 +2124,7 @@
           await initUserData(currentUser);
           showDashboard(currentUser);
           loadUserData(currentUser.id);
+          loadMissoes(currentUser.id);
         } else if (event === 'SIGNED_OUT') {
           if (currentUser && !currentUser.id.startsWith('guest_')) {
             showLanding();
@@ -2093,6 +2181,7 @@
         }
       }
 
+      // ===== CARREGAMENTO DE DADOS =====
       function loadUserData(uid) {
         if (uid.startsWith('guest_')) {
           resetUI();
@@ -2119,7 +2208,6 @@
           const { data } = await _supabase.from('profits').select('*').eq('user_id', uid).order('data', { ascending: false });
           if (data) updateProfitsUI(data);
         }).subscribe();
-
         const opsChannel = _supabase.channel(`ops-${uid}`).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'dutching_operations', filter: `user_id=eq.${uid}` }, payload => {
           HistoryStore.prependRemote(payload.new);
         }).on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'dutching_operations', filter: `user_id=eq.${uid}` }, payload => {
@@ -2137,6 +2225,7 @@
 
         fetchInitialData(uid);
         HistoryStore.loadRemote(uid);
+        loadMissoes(uid);
       }
 
       async function fetchInitialData(uid) {
@@ -2153,6 +2242,141 @@
         if (profitsData) updateProfitsUI(profitsData);
       }
 
+      // ===== MISSÕES =====
+      function getMissaoStorageKey() {
+        return 'alfa_missoes_' + (currentUser ? currentUser.id : 'anon');
+      }
+
+      function loadMissoesLocal() {
+        try {
+          const data = JSON.parse(localStorage.getItem(getMissaoStorageKey()) || '[]');
+          missoesCache = data;
+        } catch { missoesCache = []; }
+        renderMissoes();
+      }
+
+      function saveMissoesLocal() {
+        localStorage.setItem(getMissaoStorageKey(), JSON.stringify(missoesCache));
+        renderMissoes();
+      }
+
+      async function loadMissoes(uid) {
+        if (uid && !uid.startsWith('guest_')) {
+          try {
+            const { data, error } = await _supabase.from('missoes').select('*').eq('user_id', uid).order('data_criacao', { ascending: false });
+            if (!error && data) {
+              missoesCache = data.map(m => ({
+                id: m.id,
+                casa: m.casa,
+                odds: m.odds || [],
+                investimento: m.investimento,
+                data_criacao: m.data_criacao
+              }));
+              renderMissoes();
+              return;
+            }
+          } catch (e) { console.warn('Erro ao carregar missões do Supabase', e); }
+        }
+        loadMissoesLocal();
+      }
+
+      async function salvarMissao(casa, odds, investimento) {
+        const entry = {
+          id: Date.now() + Math.random(),
+          casa,
+          odds,
+          investimento,
+          data_criacao: new Date().toISOString()
+        };
+
+        if (currentUser && !currentUser.id.startsWith('guest_')) {
+          try {
+            const { error } = await _supabase.from('missoes').insert({
+              user_id: currentUser.id,
+              casa: entry.casa,
+              odds: entry.odds,
+              investimento: entry.investimento,
+              data_criacao: entry.data_criacao
+            });
+            if (error) throw error;
+            // após inserir, recarregar via subscription ou fetch
+            loadMissoes(currentUser.id);
+            return;
+          } catch (e) {
+            console.warn('Falha ao salvar missão no Supabase, usando local.', e);
+          }
+        }
+        missoesCache.unshift(entry);
+        saveMissoesLocal();
+      }
+
+      function renderMissoes() {
+        const container = document.getElementById('listaMissoes');
+        if (!container) return;
+        const badge = document.getElementById('badgeMissoes');
+        if (badge) badge.textContent = missoesCache.length;
+
+        if (!missoesCache.length) {
+          container.innerHTML = '<p style="color:var(--gray-400);">Nenhuma missão cadastrada ainda.</p>';
+          document.getElementById('ultimasMissoes').innerHTML = '<tr><td colspan="4">Nenhuma missão.</td></tr>';
+          return;
+        }
+
+        // Exibe todas as missões na lista
+        container.innerHTML = missoesCache.map(m => `
+          <div class="missao-card">
+            <div class="missao-casa">${m.casa}</div>
+            <div class="missao-odds">${m.odds.map(o => `<span>${Number(o).toFixed(2)}</span>`).join('')}</div>
+            <div class="missao-invest">Investimento: R$ ${Number(m.investimento).toFixed(2).replace('.', ',')}</div>
+            <div class="missao-data">${new Date(m.data_criacao).toLocaleDateString('pt-BR')}</div>
+          </div>
+        `).join('');
+
+        // Atualiza as últimas missões na página inicial (5 mais recentes)
+        const ultimas = missoesCache.slice(0, 5);
+        const tbody = document.getElementById('ultimasMissoes');
+        if (tbody) {
+          tbody.innerHTML = ultimas.map(m => `
+            <tr>
+              <td>${m.casa}</td>
+              <td>${m.odds.map(o => Number(o).toFixed(2)).join(' / ')}</td>
+              <td>R$ ${Number(m.investimento).toFixed(2).replace('.', ',')}</td>
+              <td>${new Date(m.data_criacao).toLocaleDateString('pt-BR')}</td>
+            </tr>
+          `).join('');
+        }
+      }
+
+      // ===== FORMULÁRIO MISSÕES =====
+      document.getElementById('formMissao').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser) { alert('Faça login ou entre como convidado.'); return; }
+
+        const casa = document.getElementById('missaoCasa').value;
+        const odd1 = parseFloat(document.getElementById('missaoOdd1').value);
+        const odd2 = parseFloat(document.getElementById('missaoOdd2').value);
+        const odd3 = parseFloat(document.getElementById('missaoOdd3').value);
+        const odd4 = parseFloat(document.getElementById('missaoOdd4').value);
+        const invest = parseFloat(document.getElementById('missaoInvest').value);
+
+        if (!casa || isNaN(odd1) || isNaN(odd2) || isNaN(odd3) || isNaN(odd4) || isNaN(invest) || invest <= 0) {
+          alert('Preencha todos os campos corretamente.');
+          return;
+        }
+
+        const odds = [odd1, odd2, odd3, odd4];
+        await salvarMissao(casa, odds, invest);
+
+        // Limpa o formulário
+        document.getElementById('missaoOdd1').value = '';
+        document.getElementById('missaoOdd2').value = '';
+        document.getElementById('missaoOdd3').value = '';
+        document.getElementById('missaoOdd4').value = '';
+        document.getElementById('missaoInvest').value = '';
+        alert('Missão salva com sucesso!');
+      });
+
+      // ===== FUNÇÕES DE ATUALIZAÇÃO UI =====
       function updateUserUI(data) {
         document.getElementById('realSaldo').textContent = formatMoney(data.saldo || 0);
         document.getElementById('realRoi').textContent = (data.roi || 0).toFixed(1) + '%';
@@ -2234,18 +2458,23 @@
         document.getElementById('dashLucroHoje').textContent = 'R$ 0,00';
         document.getElementById('dashApostasHoje').textContent = '0';
         document.getElementById('dashAcerto').textContent = '0%';
+        missoesCache = [];
+        renderMissoes();
       }
 
       function formatMoney(value) { return 'R$ ' + Number(value).toFixed(2).replace('.', ','); }
 
+      // ===== ENTRAR COMO CONVIDADO =====
       function entrarComoConvidado() {
         const guestUser = { id: 'guest_' + Date.now(), email: 'convidado@exemplo.com', name: 'Convidado', avatar: 'C' };
         currentUser = guestUser;
         showDashboard(guestUser);
         resetUI();
         HistoryStore.render();
+        loadMissoesLocal();
       }
 
+      // ===== EVENTOS DE LOGIN/LOGOUT =====
       btnEntrarHeader.addEventListener('click', e => { e.preventDefault(); loginModal.classList.add('active'); });
       btnEntrarMobile.addEventListener('click', e => { e.preventDefault(); loginModal.classList.add('active'); });
       loginGoogleBtn.addEventListener('click', loginWithGoogle);
@@ -2257,6 +2486,7 @@
         else logout();
       });
 
+      // ===== HAMBURGER / SIDEBAR =====
       hamburger.addEventListener('click', () => {
         const isDashboard = dashboardApp.classList.contains('active');
         if (isDashboard) {
@@ -2291,6 +2521,7 @@
         mobileMenu.classList.remove('show');
       }));
 
+      // ===== NAVEGAÇÃO =====
       const sidebarItems = document.querySelectorAll('.sidebar-item');
       const pageSections = document.querySelectorAll('.page-section');
       function navigateTo(pageId) {
@@ -2301,6 +2532,7 @@
         const targetSection = document.getElementById(`page-${pageId}`);
         if (targetSection) targetSection.classList.add('active');
         if (pageId === 'historico') HistoryStore.render();
+        if (pageId === 'missoes') loadMissoes(currentUser ? currentUser.id : null);
         if (window.innerWidth <= 680) {
           sidebar.classList.remove('open');
           overlay.classList.remove('active');
@@ -2308,6 +2540,7 @@
       }
       sidebarItems.forEach(item => item.addEventListener('click', () => { if (item.dataset.page) navigateTo(item.dataset.page); }));
 
+      // ===== FORMULÁRIOS DE APOSTA E LUCRO =====
       document.getElementById('formNovaAposta').addEventListener('submit', async e => {
         e.preventDefault();
         if (!currentUser) return alert('Usuário não logado.');
@@ -2353,6 +2586,7 @@
         } catch (err) { alert('Erro: ' + err.message); console.error(err); }
       });
 
+      // ===== EXPORT =====
       document.getElementById('btnExportBackup').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(HistoryStore.getAll(), null, 2)], { type: 'application/json' });
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'alfa-backup.json'; a.click();
@@ -2364,6 +2598,7 @@
         const blob = new Blob([csv], { type: 'text/csv' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'alfa-historico.csv'; a.click();
       });
 
+      // ===== HISTORY STORE =====
       const HistoryStore = (function() {
         let cache = [];
         function guestKey() { return 'alfaHistorico_' + (currentUser ? currentUser.id : 'anon'); }
@@ -2474,6 +2709,7 @@
         return { save, render, getAll, clear, prependRemote, removeRemote, loadRemote };
       })();
 
+      // ===== CALCULADORA =====
       function initCalculator(suffix) {
         const rowsEl = document.getElementById('calcRows' + suffix);
         const totalEl = document.getElementById('calcTotal' + suffix);
@@ -2573,6 +2809,7 @@
       initCalculator('Landing');
       initCalculator('Dash');
 
+      // ===== OUTROS =====
       document.querySelectorAll('[data-toggle-calc]').forEach(btn => {
         btn.addEventListener('click', () => {
           const wrapper = document.getElementById('calcWrapperLanding');
@@ -2621,7 +2858,7 @@
       });
 
       window.navigateTo = navigateTo;
-      console.log('🔥 TIME ALFA PRO — pronto para dados reais, sem mocks!');
+      console.log('🔥 TIME ALFA PRO — com Missões ativas!');
     })();
   </script>
 </body>
